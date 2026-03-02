@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belleci AI Solutions — AI Consulting & Implementation</title>
+<meta name="description" content="Belleci AI Solutions — AI consulting and implementation for businesses of every scale. Custom workflows, document automation, team training, and enterprise AI strategy. Based in California.">
+<meta property="og:title" content="Belleci AI Solutions">
+<meta property="og:description" content="Transforming operations through AI. Custom consulting for small business through enterprise.">
+<meta property="og:image" content="/og-image.png">
+<link rel="canonical" href="https://belleciai.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0f0e;
+  --paper: #f8f6f1;
+  --warm: #faf9f6;
+  --gold: #9a7440;
+  --gold-lt: #c4976a;
+  --gold-pale: #f0e8d8;
+  --slate: #2c2f2e;
+  --mist: #7a7d7c;
+  --border: #e2ddd4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── TYPE ── */
+.serif{font-family:'Cormorant Garamond',serif}
+.mono{font-family:'DM Mono',monospace}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.5rem;
+  background:rgba(248,246,241,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-b-mark{
+  width:30px;height:30px;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--gold)
+}
+.nav-b-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;
+  color:var(--ink);letter-spacing:.07em
+}
+.nav-b-name em{font-style:italic;color:var(--gold);font-weight:300}
+.nav-links{display:flex;align-items:center;gap:2.25rem;list-style:none}
+.nav-links a{
+  font-size:.75rem;font-weight:400;letter-spacing:.1em;
+  color:var(--slate);text-decoration:none;text-transform:uppercase;transition:color .2s
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:var(--ink)!important;color:var(--paper)!important;
+  padding:.55rem 1.4rem;transition:background .2s!important
+}
+.nav-cta:hover{background:var(--gold)!important}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:55% 45%;
+  padding-top:66px;
+}
+.hero-l{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:7rem 4rem 6rem 3.5rem;
+  border-right:1px solid var(--border);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(3.8rem,6.5vw,7rem);line-height:.95;
+  letter-spacing:-.01em;margin:1.25rem 0 2rem;
+  opacity:0;animation:fadeUp .9s .3s forwards
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-eyebrow{opacity:0;animation:fadeUp .9s .15s forwards}
+.hero-body{
+  font-size:1.05rem;line-height:1.85;color:var(--mist);
+  max-width:500px;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .9s .5s forwards
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;align-items:center;
+  opacity:0;animation:fadeUp .9s .65s forwards
+}
+.btn-ink{
+  background:var(--ink);color:var(--paper);
+  padding:.85rem 2rem;font-size:.75rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:background .25s;display:inline-block
+}
+.btn-ink:hover{background:var(--gold)}
+.btn-line{
+  border:1px solid var(--ink);color:var(--ink);
+  padding:.85rem 2rem;font-size:.75rem;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:border-color .25s,color .25s;display:inline-block
+}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{
+  background:var(--gold);color:var(--paper);
+  padding:.85rem 2rem;font-size:.75rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:background .25s;display:inline-block;text-align:center
+}
+.btn-gold:hover{background:var(--ink)}
+
+/* Hero right panel */
+.hero-r{
+  background:var(--ink);display:flex;flex-direction:column;
+  justify-content:space-between;padding:4rem 3rem;overflow:hidden;position:relative
+}
+.hero-r::before{
+  content:'';position:absolute;top:-20%;left:-10%;
+  width:70%;height:70%;
+  background:radial-gradient(ellipse,rgba(154,116,64,.1),transparent 70%)
+}
+.hero-watermark{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(7rem,14vw,16rem);color:rgba(248,246,241,.04);
+  line-height:1;letter-spacing:-.03em;
+  position:absolute;bottom:-2rem;right:-1rem;
+  opacity:0;animation:fadeIn 1.4s .6s forwards;user-select:none
+}
+.hero-cards{
+  position:relative;z-index:2;display:flex;flex-direction:column;gap:1px;
+  background:rgba(248,246,241,.06);border:1px solid rgba(248,246,241,.06);
+  margin-top:auto;
+  opacity:0;animation:fadeUp .9s .9s forwards
+}
+.hero-card{background:var(--ink);padding:1.5rem 1.75rem}
+.hero-card-num{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;
+  font-weight:300;color:var(--gold-lt);line-height:1;margin-bottom:.2rem
+}
+.hero-card-label{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(248,246,241,.28)
+}
+.hero-tagline{
+  position:relative;z-index:2;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.15rem;font-weight:300;
+  color:rgba(248,246,241,.45);line-height:1.7;
+  border-left:1.5px solid var(--gold);padding-left:1.25rem;
+  opacity:0;animation:fadeUp .9s .7s forwards
+}
+
+/* ── TICKER ── */
+.ticker{
+  overflow:hidden;padding:.8rem 0;
+  background:var(--gold-pale);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border)
+}
+.ticker-track{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:ticker 35s linear infinite;width:max-content
+}
+.ticker-item{
+  font-family:'DM Mono',monospace;font-size:.65rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:3rem
+}
+.ticker-item::after{content:'·';color:var(--gold-lt)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+.s{padding:7rem 3.5rem}
+.s-inner{max-width:1180px;margin:0 auto}
+.s-hd{margin-bottom:4rem}
+.s-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(2.8rem,4.5vw,4.5rem);line-height:1;
+  margin:.75rem 0 1.5rem;letter-spacing:-.01em
+}
+.s-title em{font-style:italic;color:var(--gold)}
+.rule{width:3rem;height:1.5px;background:var(--gold);margin-bottom:1.5rem}
+.s-sub{font-size:1rem;line-height:1.85;color:var(--mist);max-width:600px}
+
+/* ── CAPABILITIES ── */
+#capabilities{background:var(--warm);border-bottom:1px solid var(--border)}
+.cap-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border)
+}
+.cap{
+  background:var(--warm);padding:2.75rem 2.25rem;position:relative;overflow:hidden;
+  transition:background .3s;cursor:default
+}
+.cap::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s
+}
+.cap:hover{background:var(--gold-pale)}
+.cap:hover::after{transform:scaleX(1)}
+.cap-letter{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;
+  color:var(--gold);opacity:.15;line-height:1;margin-bottom:1.25rem
+}
+.cap h3{
+  font-size:.8rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:.75rem
+}
+.cap p{font-size:.875rem;line-height:1.78;color:var(--mist)}
+
+/* ── PROCESS ── */
+#process{background:var(--ink);color:var(--paper)}
+#process .eyebrow{color:var(--gold-lt)}
+#process .rule{background:var(--gold-lt)}
+.proc-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:6rem;align-items:start}
+.proc-intro p{font-size:.975rem;line-height:1.9;color:rgba(248,246,241,.5);margin-bottom:1.25rem}
+.proc-steps{display:flex;flex-direction:column}
+.proc-step{
+  display:grid;grid-template-columns:3.5rem 1fr;gap:1.5rem;
+  padding:1.85rem 0;border-bottom:1px solid rgba(248,246,241,.06)
+}
+.proc-step:first-child{border-top:1px solid rgba(248,246,241,.06)}
+.proc-n{
+  font-family:'Cormorant Garamond',serif;font-size:2.2rem;
+  font-weight:300;color:var(--gold-lt);opacity:.28;line-height:1;padding-top:.2rem
+}
+.proc-body h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.35rem;
+  font-weight:400;color:var(--paper);margin-bottom:.4rem
+}
+.proc-body p{font-size:.86rem;line-height:1.8;color:rgba(248,246,241,.42)}
+
+/* ── WHO WE SERVE ── */
+#serve{background:var(--paper);border-bottom:1px solid var(--border)}
+.serve-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:6rem;align-items:start}
+.serve-left p{font-size:1rem;line-height:1.85;color:var(--mist);margin-top:1rem}
+.serve-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border)}
+.serve-item{
+  background:var(--paper);padding:1.5rem 2rem;
+  display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:start;
+  transition:background .25s;cursor:default
+}
+.serve-item:hover{background:var(--gold-pale)}
+.serve-icon{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;
+  font-weight:300;color:var(--gold);opacity:.6;margin-top:.1rem;min-width:1.8rem
+}
+.serve-item h4{font-size:.85rem;font-weight:500;letter-spacing:.05em;margin-bottom:.2rem}
+.serve-item p{font-size:.8rem;color:var(--mist);line-height:1.55}
+
+/* ── ENGAGEMENT (PRICING) ── */
+#engagement{background:var(--warm);border-bottom:1px solid var(--border)}
+.eng-intro{max-width:640px;margin-bottom:3.5rem}
+.eng-intro p{font-size:1rem;line-height:1.85;color:var(--mist);margin-top:1rem}
+.eng-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+.tier{
+  border:1px solid var(--border);background:var(--paper);
+  padding:2.5rem;position:relative;transition:border-color .3s,box-shadow .3s
+}
+.tier:hover{border-color:var(--gold);box-shadow:0 4px 28px rgba(154,116,64,.07)}
+.tier.feat{
+  border-color:var(--gold);background:var(--ink);color:var(--paper)
+}
+.tier-badge{
+  position:absolute;top:-1px;left:2rem;
+  background:var(--gold);color:var(--paper);
+  font-size:.58rem;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;padding:.25rem .8rem
+}
+.tier-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.45rem;
+  font-weight:400;margin-bottom:.2rem
+}
+.tier.feat .tier-name{color:var(--paper)}
+.tier-who{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.25rem
+}
+.tier.feat .tier-who{color:var(--gold-lt)}
+.tier-desc{
+  font-size:.865rem;line-height:1.72;color:var(--mist);
+  padding-top:1.25rem;border-top:1px solid var(--border);margin-top:1.25rem;margin-bottom:1.5rem
+}
+.tier.feat .tier-desc{color:rgba(248,246,241,.42);border-color:rgba(248,246,241,.1)}
+.tier-price-label{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.35rem
+}
+.tier.feat .tier-price-label{color:var(--gold-lt)}
+.tier-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.9rem;
+  font-weight:300;line-height:1;margin-bottom:.25rem
+}
+.tier.feat .tier-price{color:var(--gold-lt)}
+.tier-price-note{font-size:.75rem;color:var(--mist);margin-bottom:1.75rem}
+.tier.feat .tier-price-note{color:rgba(248,246,241,.3)}
+.tier-items{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:2rem}
+.tier-items li{
+  font-size:.84rem;color:var(--mist);
+  display:flex;gap:.65rem;align-items:flex-start;line-height:1.45
+}
+.tier.feat .tier-items li{color:rgba(248,246,241,.5)}
+.tier-items li::before{content:'—';color:var(--gold);flex-shrink:0;font-size:.7rem;margin-top:.15rem}
+.eng-note{
+  border:1px solid var(--border);padding:1.6rem 2rem;
+  background:var(--gold-pale);display:flex;gap:1.5rem;align-items:flex-start
+}
+.eng-note-sym{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;
+  color:var(--gold);flex-shrink:0;line-height:1
+}
+.eng-note p{font-size:.875rem;line-height:1.72;color:var(--slate)}
+.eng-note strong{color:var(--ink);font-weight:500}
+
+/* ── DELIVER ── */
+#deliver{background:var(--paper);border-bottom:1px solid var(--border)}
+.del-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:start}
+.del-left p{font-size:1rem;line-height:1.88;color:var(--mist);margin-bottom:1.1rem}
+.del-left p strong{color:var(--ink);font-weight:500}
+.del-rows{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border)}
+.del-row{
+  background:var(--paper);padding:1.2rem 1.6rem;
+  display:grid;grid-template-columns:2.25rem 1fr;gap:1.1rem;align-items:start;
+  transition:background .25s;cursor:default
+}
+.del-row:hover{background:var(--gold-pale)}
+.del-n{
+  font-family:'DM Mono',monospace;font-size:.6rem;
+  color:var(--gold);letter-spacing:.1em;padding-top:.2rem
+}
+.del-row h4{font-size:.84rem;font-weight:500;margin-bottom:.15rem;letter-spacing:.03em}
+.del-row p{font-size:.78rem;color:var(--mist);line-height:1.5}
+
+/* ── ABOUT ── */
+#about{background:var(--warm);border-bottom:1px solid var(--border)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-copy p{font-size:1rem;line-height:1.9;color:var(--mist);margin-bottom:1.1rem}
+.about-copy p strong{color:var(--ink);font-weight:500}
+.about-pillars{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--border);border:1px solid var(--border);margin-top:2.25rem
+}
+.pillar{background:var(--warm);padding:1.35rem 1.5rem;transition:background .3s;cursor:default}
+.pillar:hover{background:var(--gold-pale)}
+.pillar-label{
+  font-family:'DM Mono',monospace;font-size:.6rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem
+}
+.pillar p{font-size:.8rem;color:var(--mist);line-height:1.58;margin:0!important}
+.about-panel{
+  border:1px solid var(--border);background:var(--ink);
+  padding:3.5rem;position:relative;overflow:hidden
+}
+.about-panel::before{
+  content:'';position:absolute;top:-40%;right:-20%;
+  width:70%;height:70%;
+  background:radial-gradient(ellipse,rgba(154,116,64,.09),transparent 70%)
+}
+.about-panel blockquote{
+  font-family:'Cormorant Garamond',serif;font-size:1.45rem;
+  font-weight:300;font-style:italic;line-height:1.65;
+  color:rgba(248,246,241,.75);position:relative;z-index:2
+}
+.about-panel cite{
+  display:block;margin-top:1.5rem;font-style:normal;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-lt);position:relative;z-index:2
+}
+.about-stats{
+  border-top:1px solid rgba(248,246,241,.08);margin-top:2rem;
+  padding-top:2rem;display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;position:relative;z-index:2
+}
+.astat-num{
+  font-family:'Cormorant Garamond',serif;font-size:1.7rem;
+  color:var(--gold-lt);font-weight:300;line-height:1;margin-bottom:.18rem
+}
+.astat-lbl{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,246,241,.28)}
+
+/* ── CONTACT ── */
+#contact{background:var(--ink);color:var(--paper);padding:9rem 3.5rem;position:relative;overflow:hidden}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 65% at 65% 55%,rgba(154,116,64,.07),transparent)
+}
+.cta-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;position:relative;z-index:2}
+.cta-left .eyebrow{color:var(--gold-lt)}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(3rem,5.5vw,5.5rem);line-height:.95;
+  color:var(--paper);margin:.75rem 0 1.5rem;letter-spacing:-.01em
+}
+.cta-title em{font-style:italic;color:var(--gold-lt)}
+.cta-body{font-size:1rem;line-height:1.85;color:rgba(248,246,241,.42);margin-bottom:2.5rem}
+.cta-links{display:flex;flex-direction:column;gap:1px;background:rgba(248,246,241,.06);border:1px solid rgba(248,246,241,.06)}
+.cta-link{
+  background:rgba(13,15,14,.5);padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  text-decoration:none;color:var(--paper);transition:background .25s
+}
+.cta-link:hover{background:rgba(154,116,64,.1)}
+.cta-link-lbl{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.2rem}
+.cta-link-val{font-size:.98rem;font-weight:400}
+.cta-arrow{color:var(--gold-lt);font-size:1.1rem}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);border-top:1px solid rgba(248,246,241,.06);
+  padding:1.75rem 3.5rem;display:flex;align-items:center;justify-content:space-between;
+  color:rgba(248,246,241,.22)
+}
+.foot-brand{
+  font-family:'Cormorant Garamond',serif;font-size:.95rem;
+  font-weight:400;letter-spacing:.06em
+}
+.foot-brand em{font-style:italic;color:var(--gold);font-weight:300}
+.foot-copy{font-size:.68rem;letter-spacing:.07em}
+
+/* ── ANIMATE ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .72s ease,transform .72s ease}
+.rev.on{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .s{padding:4rem 1.5rem}
+  #hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:6rem 1.5rem 3rem;border-right:none;border-bottom:1px solid var(--border)}
+  .hero-r{min-height:280px;padding:2.5rem 1.5rem}
+  .hero-cards{grid-template-columns:repeat(3,1fr)}
+  .cap-grid,.eng-tiers{grid-template-columns:1fr}
+  .proc-grid,.serve-layout,.del-layout,.about-layout,.cta-inner{grid-template-columns:1fr;gap:3rem}
+  .about-pillars{grid-template-columns:1fr}
+  #contact{padding:5rem 1.5rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-b-mark">B</div>
+    <span class="nav-b-name">Belleci <em>AI Solutions</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#serve">Who We Serve</a></li>
+    <li><a href="#engagement">Engagement</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <p class="eyebrow hero-eyebrow">// AI Consulting &amp; Implementation</p>
+    <h1 class="hero-title serif">
+      Transforming<br>
+      Operations<br>
+      Through <em>AI</em>
+    </h1>
+    <p class="hero-body">
+      We help organizations of every scale design, implement, and scale AI systems that eliminate inefficiency, accelerate decisions, and create measurable competitive advantage — without the complexity.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-ink">Book a Discovery Call</a>
+      <a href="#process" class="btn-line">Our Process</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <p class="hero-tagline serif">
+      "The organizations winning right now aren't the ones with the biggest budgets — they're the ones who moved first."
+    </p>
+    <div class="hero-watermark">AI</div>
+    <div class="hero-cards">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(248,246,241,.06)">
+        <div class="hero-card">
+          <div class="hero-card-num">~1wk</div>
+          <div class="hero-card-label">Avg. Launch Time</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-num">100%</div>
+          <div class="hero-card-label">Custom Built</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-num">Day 1</div>
+          <div class="hero-card-label">ROI Visible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">AI Strategy</span>
+    <span class="ticker-item">Workflow Automation</span>
+    <span class="ticker-item">Document Generation</span>
+    <span class="ticker-item">Process Optimization</span>
+    <span class="ticker-item">Team Enablement</span>
+    <span class="ticker-item">Enterprise Implementation</span>
+    <span class="ticker-item">Operational Efficiency</span>
+    <span class="ticker-item">Claude AI Specialists</span>
+    <span class="ticker-item">Custom AI Workflows</span>
+    <span class="ticker-item">AI Strategy</span>
+    <span class="ticker-item">Workflow Automation</span>
+    <span class="ticker-item">Document Generation</span>
+    <span class="ticker-item">Process Optimization</span>
+    <span class="ticker-item">Team Enablement</span>
+    <span class="ticker-item">Enterprise Implementation</span>
+    <span class="ticker-item">Operational Efficiency</span>
+    <span class="ticker-item">Claude AI Specialists</span>
+    <span class="ticker-item">Custom AI Workflows</span>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" class="s">
+  <div class="s-inner">
+    <div class="s-hd rev">
+      <p class="eyebrow">// What We Do</p>
+      <h2 class="s-title serif">Our <em>Capabilities</em></h2>
+      <div class="rule"></div>
+      <p class="s-sub">From rapid workflow automation for growing businesses to enterprise-grade AI transformation, we deliver practical, production-ready systems built around how you actually operate.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap rev">
+        <div class="cap-letter">A</div>
+        <h3>AI Business Audit</h3>
+        <p>A structured evaluation of your operations to identify where AI creates the highest ROI. You receive a clear, prioritized implementation roadmap — with no obligation to proceed.</p>
+      </div>
+      <div class="cap rev">
+        <div class="cap-letter">W</div>
+        <h3>Workflow Automation</h3>
+        <p>We design and build AI-powered workflows that eliminate manual, repetitive processes — from proposals and reporting to scheduling, data entry, communications, and beyond.</p>
+      </div>
+      <div class="cap rev">
+        <div class="cap-letter">D</div>
+        <h3>Document &amp; Content Systems</h3>
+        <p>Custom AI systems that generate professional proposals, reports, contracts, and communications in minutes — consistent, accurate, and aligned to your brand standards.</p>
+      </div>
+      <div class="cap rev">
+        <div class="cap-letter">S</div>
+        <h3>AI Strategy &amp; Advisory</h3>
+        <p>For mid-market and enterprise clients, we develop AI strategies aligned to business objectives — including governance frameworks, tool selection, change management, and phased deployment planning.</p>
+      </div>
+      <div class="cap rev">
+        <div class="cap-letter">T</div>
+        <h3>Team Training &amp; Enablement</h3>
+        <p>Role-specific AI training that drives genuine adoption across your organization — from frontline teams to executive leadership — designed for your tools, your workflows, your people.</p>
+      </div>
+      <div class="cap rev">
+        <div class="cap-letter">R</div>
+        <h3>Ongoing Retainer &amp; Optimization</h3>
+        <p>A continuous improvement partnership. We stay engaged as your business evolves — refining existing systems, building new automations, and ensuring your AI capability compounds over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="s">
+  <div class="s-inner">
+    <div class="proc-grid">
+      <div>
+        <p class="eyebrow rev">// How We Work</p>
+        <h2 class="s-title serif rev">A <em>Proven</em><br>Methodology</h2>
+        <div class="rule rev"></div>
+        <div class="proc-intro rev">
+          <p>We don't believe in months of discovery before anything gets built. Our process is designed to move from conversation to working AI systems quickly — without sacrificing quality, precision, or long-term scalability.</p>
+          <p>Every engagement begins with understanding your business first, not pitching technology. The result is AI that fits how your organization actually operates.</p>
+        </div>
+        <a href="#contact" class="btn-gold rev" style="margin-top:2rem;display:inline-block">Start the Conversation</a>
+      </div>
+      <div class="proc-steps rev">
+        <div class="proc-step">
+          <div class="proc-n">01</div>
+          <div class="proc-body">
+            <h3>Discovery</h3>
+            <p>We learn your business — workflows, pain points, strategic goals. A direct conversation about where AI creates the most value, before we recommend anything.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">02</div>
+          <div class="proc-body">
+            <h3>Strategy &amp; Proposal</h3>
+            <p>We return with a clear AI implementation plan prioritized by ROI — what we'll build, what it will cost, what outcomes to expect. Full transparency before any commitment.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">03</div>
+          <div class="proc-body">
+            <h3>Build &amp; Implement</h3>
+            <p>We build your custom AI systems, integrate them into your existing operations, and train your team for confident daily use. Most clients are live within days of approval.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">04</div>
+          <div class="proc-body">
+            <h3>Optimize &amp; Scale</h3>
+            <p>For ongoing clients, we continuously refine and expand your AI capabilities — adding new automations and adapting as your business and the technology evolve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="serve" class="s">
+  <div class="s-inner">
+    <div class="serve-layout">
+      <div>
+        <p class="eyebrow rev">// Who We Serve</p>
+        <h2 class="s-title serif rev">Built for <em>Every</em><br>Organization</h2>
+        <div class="rule rev"></div>
+        <p class="rev" style="font-size:1rem;line-height:1.85;color:var(--mist)">
+          We partner with organizations across industries and at every stage of growth. If your business runs on processes that consume time, generate documents, or require consistent communication — we can build AI that handles it better.
+        </p>
+        <a href="#contact" class="btn-ink rev" style="margin-top:2.5rem;display:inline-block">Book a Free Audit</a>
+      </div>
+      <div class="serve-list rev">
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Small &amp; Mid-Size Business</h4>
+            <p>Businesses ready to automate core workflows, win more work, and operate at a higher level without adding headcount.</p>
+          </div>
+        </div>
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Growing &amp; Multi-Location Organizations</h4>
+            <p>Companies scaling across departments, teams, or locations who need AI systems that are consistent, reliable, and repeatable.</p>
+          </div>
+        </div>
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Corporate &amp; Enterprise</h4>
+            <p>Large organizations pursuing AI transformation at scale — including strategy, governance, multi-department deployment, and executive advisory.</p>
+          </div>
+        </div>
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Professional Services</h4>
+            <p>Consulting firms, agencies, law firms, financial services, healthcare, and other expertise-driven businesses with document-heavy, high-stakes workflows.</p>
+          </div>
+        </div>
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Sports &amp; Entertainment</h4>
+            <p>Teams, leagues, and organizations looking to apply AI to scouting, fan engagement, operations, and content at a competitive level.</p>
+          </div>
+        </div>
+        <div class="serve-item">
+          <div class="serve-icon">&loz;</div>
+          <div>
+            <h4>Any Industry, Any Function</h4>
+            <p>If your team spends hours on tasks that follow predictable patterns — we can almost certainly build something that handles them better.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT / PRICING -->
+<section id="engagement" class="s">
+  <div class="s-inner">
+    <div class="s-hd rev">
+      <p class="eyebrow">// Engagement Models</p>
+      <h2 class="s-title serif">Flexible, <em>Transparent</em><br>Engagements</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="eng-intro rev">
+      <p>We structure every engagement around what actually makes sense for your organization — not a predetermined package. The models below reflect how we typically work. All projects are scoped individually following your discovery call.</p>
+    </div>
+    <div class="eng-tiers">
+      <div class="tier rev">
+        <div class="tier-name serif">Essentials</div>
+        <div class="tier-who">Small Business · Teams · Startups</div>
+        <p class="tier-desc">For organizations ready to automate their first workflows and start capturing immediate time savings. Fast to deploy, built to last.</p>
+        <div class="tier-price-label">Typical Investment</div>
+        <div class="tier-price serif">$1,500 – $8,000</div>
+        <div class="tier-price-note">Flat fee · 1–2 week delivery</div>
+        <ul class="tier-items">
+          <li>Operations audit &amp; opportunity mapping</li>
+          <li>2–4 custom AI workflows</li>
+          <li>Document or proposal generation system</li>
+          <li>Team training session</li>
+          <li>30-day support included</li>
+        </ul>
+        <a href="#contact" class="btn-line" style="width:100%;text-align:center">Get a Proposal</a>
+      </div>
+      <div class="tier feat rev">
+        <div class="tier-badge">Most Requested</div>
+        <div class="tier-name serif">Growth</div>
+        <div class="tier-who">Mid-Market · Multi-Dept · Scaling Orgs</div>
+        <p class="tier-desc">For organizations deploying AI across multiple functions — with structured implementation, team enablement, and measurable outcomes at every stage.</p>
+        <div class="tier-price-label">Typical Investment</div>
+        <div class="tier-price serif">$8,000 – $35,000</div>
+        <div class="tier-price-note">Scoped project · 2–6 week delivery</div>
+        <ul class="tier-items">
+          <li>Full AI opportunity assessment</li>
+          <li>Multi-department workflow automation</li>
+          <li>Advanced document &amp; reporting systems</li>
+          <li>Communication &amp; process automation</li>
+          <li>Full team training &amp; process documentation</li>
+          <li>60-day optimization period</li>
+        </ul>
+        <a href="#contact" class="btn-gold" style="width:100%">Get a Proposal</a>
+      </div>
+      <div class="tier rev">
+        <div class="tier-name serif">Enterprise</div>
+        <div class="tier-who">Corporations · Large Organizations</div>
+        <p class="tier-desc">Comprehensive AI transformation for organizations with complex systems, multiple stakeholders, and strategic objectives that require a fully tailored approach.</p>
+        <div class="tier-price-label">Investment</div>
+        <div class="tier-price serif">Custom Scope</div>
+        <div class="tier-price-note">Value-based · Contact us to discuss</div>
+        <ul class="tier-items">
+          <li>Enterprise AI strategy development</li>
+          <li>Organization-wide implementation</li>
+          <li>Systems integration &amp; architecture</li>
+          <li>Governance &amp; compliance frameworks</li>
+          <li>Executive briefings &amp; board advisory</li>
+          <li>Ongoing strategic partnership</li>
+        </ul>
+        <a href="#contact" class="btn-line" style="width:100%;text-align:center">Schedule a Briefing</a>
+      </div>
+    </div>
+    <div class="eng-note rev">
+      <div class="eng-note-sym serif">&dagger;</div>
+      <p><strong>Every engagement begins with a complimentary discovery call.</strong> We scope all projects individually based on your specific operations, existing systems, and business goals. Retainer arrangements — for ongoing workflow development, optimization, and advisory support — are available across all tiers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVER -->
+<section id="deliver" class="s">
+  <div class="s-inner">
+    <div class="del-layout">
+      <div>
+        <p class="eyebrow rev">// What You Receive</p>
+        <h2 class="s-title serif rev">Built to Work.<br><em>Day One.</em></h2>
+        <div class="rule rev"></div>
+        <div class="rev">
+          <p style="font-size:1rem;line-height:1.88;color:var(--mist);margin-bottom:1.1rem">Every engagement concludes with <strong style="color:var(--ink);font-weight:500">working AI systems</strong> — not strategy decks, not recommendations you have to implement yourself. We build, test, and hand off tools your team can use immediately.</p>
+          <p style="font-size:1rem;line-height:1.88;color:var(--mist);margin-bottom:1.1rem">Our measure of success is simple: <strong style="color:var(--ink);font-weight:500">time reclaimed, decisions accelerated, and processes that no longer require manual intervention.</strong></p>
+          <p style="font-size:1rem;line-height:1.88;color:var(--mist);margin-bottom:1.1rem">Most clients see measurable impact within the first week of going live. The goal is always AI that earns its place in your daily operations — not a one-time project that fades.</p>
+        </div>
+        <a href="#contact" class="btn-ink rev" style="display:inline-block;margin-top:2rem">Start With a Free Audit</a>
+      </div>
+      <div class="del-rows rev">
+        <div class="del-row">
+          <div class="del-n">01</div>
+          <div><h4>Custom AI Workflows</h4><p>Built specifically for your business — not adapted templates from someone else's operation.</p></div>
+        </div>
+        <div class="del-row">
+          <div class="del-n">02</div>
+          <div><h4>Document Generation System</h4><p>Proposals, reports, contracts, and communications produced in minutes with consistent quality.</p></div>
+        </div>
+        <div class="del-row">
+          <div class="del-n">03</div>
+          <div><h4>AI Tool Setup &amp; Configuration</h4><p>We handle the technical setup of Claude and any supporting AI platforms, properly configured for your use case.</p></div>
+        </div>
+        <div class="del-row">
+          <div class="del-n">04</div>
+          <div><h4>Team Training &amp; Onboarding</h4><p>Hands-on, role-specific training so your team uses everything confidently — no technical background required.</p></div>
+        </div>
+        <div class="del-row">
+          <div class="del-n">05</div>
+          <div><h4>Process Documentation &amp; SOPs</h4><p>Written guides and standard operating procedures your team can reference independently.</p></div>
+        </div>
+        <div class="del-row">
+          <div class="del-n">06</div>
+          <div><h4>Post-Launch Support</h4><p>We remain available after delivery to refine workflows, answer questions, and ensure strong adoption.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="s">
+  <div class="s-inner">
+    <div class="about-layout">
+      <div>
+        <p class="eyebrow rev">// About</p>
+        <h2 class="s-title serif rev">Why <em>Belleci</em><br>AI Solutions</h2>
+        <div class="rule rev"></div>
+        <div class="about-copy rev">
+          <p>Belleci AI Solutions was founded on a direct observation: <strong>most organizations — regardless of size or industry — are losing significant time and resources to work that AI can handle more effectively.</strong></p>
+          <p>We're not a technology vendor selling software. We're a consulting practice that starts with your business, learns how you actually operate, and builds AI that fits seamlessly into existing workflows.</p>
+          <p>We work with a wide range of organizations — from local businesses and growing companies to corporate enterprises and sports organizations — because the core challenge is universal: <strong>how do you turn AI from a concept into something your team uses every single day?</strong></p>
+          <p>We specialize in Claude by Anthropic — among the most capable AI models available for business workflows — and we bring that focused expertise to every engagement, at every scale.</p>
+        </div>
+        <div class="about-pillars rev">
+          <div class="pillar"><div class="pillar-label">Practical</div><p>We build things that work in the real world — not impressive demos that never get used.</p></div>
+          <div class="pillar"><div class="pillar-label">Transparent</div><p>Clear scope, honest pricing, defined outcomes. No hidden costs, no scope creep.</p></div>
+          <div class="pillar"><div class="pillar-label">Custom</div><p>Every workflow is built for how your organization operates. No off-the-shelf solutions.</p></div>
+          <div class="pillar"><div class="pillar-label">Results</div><p>We measure success in time saved and value created — not tools deployed.</p></div>
+        </div>
+      </div>
+      <div class="rev">
+        <div class="about-panel">
+          <blockquote>"The most effective AI implementation isn't the most complex one — it's the one your team uses every single day because it makes their work genuinely better."</blockquote>
+          <cite>— Belleci AI Solutions</cite>
+          <div class="about-stats">
+            <div><div class="astat-num">100%</div><div class="astat-lbl">Custom Built</div></div>
+            <div><div class="astat-num">~1 Wk</div><div class="astat-lbl">Avg. Time to Live</div></div>
+            <div><div class="astat-num">Day 1</div><div class="astat-lbl">Results Visible</div></div>
+            <div><div class="astat-num">All</div><div class="astat-lbl">Industries Welcome</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <p class="eyebrow">// Let's Talk</p>
+      <h2 class="cta-title serif">Ready to<br><em>Get Started?</em></h2>
+      <p class="cta-body">Book a complimentary 30-minute discovery call. We'll learn about your organization, identify where AI creates the most immediate value, and give you an honest, direct assessment — no pressure, no sales pitch.</p>
+      <a href="https://calendly.com" class="btn-gold" target="_blank" style="display:inline-block">Book a Free Discovery Call &rarr;</a>
+    </div>
+    <div class="cta-links">
+      <a href="https://calendly.com" class="cta-link" target="_blank">
+        <div><div class="cta-link-lbl">Schedule</div><div class="cta-link-val">Book a Discovery Call</div></div>
+        <div class="cta-arrow">&rarr;</div>
+      </a>
+      <a href="mailto:hello@belleciai.com" class="cta-link">
+        <div><div class="cta-link-lbl">Email</div><div class="cta-link-val">hello@belleciai.com</div></div>
+        <div class="cta-arrow">&rarr;</div>
+      </a>
+      <div class="cta-link" style="cursor:default">
+        <div><div class="cta-link-lbl">Location</div><div class="cta-link-val">California, USA · Remote Available</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand serif">Belleci <em>AI Solutions</em> LLC</div>
+  <div class="foot-copy">&copy; 2025 Belleci AI Solutions LLC · California · All Rights Reserved</div>
+</footer>
+
+<script>
+const revs = document.querySelectorAll('.rev');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revs.forEach(el => obs.observe(el));
+
+// Stagger grid children
+document.querySelectorAll('.cap-grid, .eng-tiers, .serve-list, .del-rows, .about-pillars').forEach(grid => {
+  grid.querySelectorAll('.rev').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.09}s`;
+  });
+});
+</script>
+</body>
+</html>
